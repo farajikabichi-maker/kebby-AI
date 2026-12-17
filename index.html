@@ -1989,13 +1989,21 @@ function drawChat() {
   const box = $("chat"); box.textContent = "";
   if (!chat) { box.append(make("div", "hello", "Nikusaidie nini leo?")); return; }
   chat.messages.forEach((m, i) => {
-    const el = make("div", m.me ? "msg me" : "msg", m.text);
+    const el = make("div", m.me ? "msg me" : "msg", m.text);    if (!m.me) el.innerHTML = formatAnswer(m.text);
     (m.imgs || []).forEach(src => { const im = make("img", ""); im.src = src; im.alt = "Picha"; el.prepend(im); });
     box.append(el);
     if (!m.me) box.append(feedback(m, i));
   });
   box.scrollTop = box.scrollHeight;
-}
+}function formatAnswer(t){
+  t=t.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+  t=t.replace(/^(QUESTION[^.]*\.)\s*/,"<div class='ans-title'>$1</div>");
+  t=t.replace(/([A-Z][A-Z ]{2,}:|Combined:)/g,"<div class='ans-head'>$1</div>");
+  t=t.replace(/\s(?=\d+\.\s[A-Z])/g,"</div><div class='ans-point'>");
+  t=t.replace(/(ans-head'>[^<]*<\/div>)(\d+\.\s)/,"$1<div class='ans-point'>$2");
+  if(t.includes("ans-point"))t+="</div>";
+  return "<style>.ans-title{font-weight:bold;font-size:18px;color:#38bdf8;margin-bottom:8px}.ans-head{font-weight:bold;color:#a78bfa;margin:12px 0 6px}.ans-point{margin:8px 0;padding:10px;background:rgba(255,255,255,.06);border-left:3px solid #38bdf8;border-radius:8px;line-height:1.6}</style>"+t;
+  }
 const ICONS = {
   copy: '<rect x="8" y="8" width="13" height="13" rx="3"/><path d="M4 16a2 2 0 0 1-1-2V6a3 3 0 0 1 3-3h8a2 2 0 0 1 2 1"/>',
   up: '<path d="M7 10v11H4a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1zm0 0 4-7a2 2 0 0 1 3 2l-1 4h6a2 2 0 0 1 2 2.3l-1.400 8a2 2 0 0 1-2 1.700H7"/>',
