@@ -2126,5 +2126,14 @@ $("menu").onclick = e => {
 if (load("kebby_dark", false)) document.body.classList.add("dark");
 drawChat();
 </script>
+  <script>
+let startY=0;
+document.addEventListener('touchstart',e=>{startY=e.touches[0].clientY},{passive:true});
+document.addEventListener('touchmove',e=>{
+  const c=document.getElementById('chat');
+  const y=e.touches[0].clientY;
+  if(c && c.scrollTop<=0 && y>startY) e.preventDefault();
+},{passive:false});
+  </script>
 </body>
 </html>
