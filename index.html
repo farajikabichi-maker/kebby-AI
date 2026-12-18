@@ -1980,7 +1980,7 @@ async function copy(t) { try { await navigator.clipboard.writeText(t); toast("Im
 
 /* ===== KUTAFUTA JIBU ===== */
 function clean(t) {
-  return " " + (t.toLowerCase().replace(/['’]/g, "").match(/[\p{L}\p{N}]+/gu) || []).join(" ") + " ";
+  return " " + (t.toLowerCase().replace(/['’]/g, "").match(/[\p{L}\p{N}]+/gu) || []).join(" ") + " ";}
 function answer(question) {
   const text = clean(question);
   const words = text.trim().split(/\s+/).filter(Boolean);
