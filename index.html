@@ -2010,7 +2010,7 @@ function answer(question) {
     if (itemScore && item.p) itemScore += 1000;
     if (itemScore > top) { top = itemScore; best = item; }
   });
-  if (best) return best;
+  if (best) return best.a;
     return /\b(what|how|who|why|when|where|is|are)\b/.test(text) ? "Sorry, I don't have an answer to that yet." : "Samahani, bado sina jibu la swali hilo.";
     }
 
