@@ -1989,7 +1989,7 @@ function answer(question) {
   let best = null, top = 0;
   data.forEach(item => {
     let itemScore = 0;
-    item.k.forEach(key => {
+    (item.k || []).forEach(key => {
       const k = clean(key);
       const kw = k.trim().split(/\s+/).filter(w => w && !stop.has(w));
       if (!kw.length) return;
