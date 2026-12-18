@@ -2026,9 +2026,9 @@ function drawChat() {
   });
   box.scrollTop = box.scrollHeight;
 }function formatAnswer(t){
-  t=t.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+function formatAnswer(t){ t=String(t||""); t=t.replace(/&/g,"&amp;")...  t=t.replace(/&/g,"&amp;").replace(/</g,"&lt;");
   t=t.replace(/^(QUESTION[^.]*\.)\s*/,"<div class='ans-title'>$1</div>");
- t=String(t||""); t=t.replace(/([A-Z][A-Z ]{2,}:|Combined:)/g,"<div class='ans-head'>$1</div>");
+  t=t.replace(/([A-Z][A-Z ]{2,}:|Combined:)/g,"<div class='ans-head'>$1</div>");
   t=t.replace(/\s(?=\d+\.\s[A-Z])/g,"</div><div class='ans-point'>");
   t=t.replace(/(ans-head'>[^<]*<\/div>)(\d+\.\s)/,"$1<div class='ans-point'>$2");
   if(t.includes("ans-point"))t+="</div>";
