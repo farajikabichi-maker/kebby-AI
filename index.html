@@ -1981,23 +1981,40 @@ async function copy(t) { try { await navigator.clipboard.writeText(t); toast("Im
 /* ===== KUTAFUTA JIBU ===== */
 function clean(t) {
   return " " + (t.toLowerCase().replace(/['’]/g, "").match(/[\p{L}\p{N}]+/gu) || []).join(" ") + " ";
-}
 function answer(question) {
-  const text = clean(question), count = text.trim().split(" ").length;
+  const text = clean(question);
+  const words = text.trim().split(/\s+/).filter(Boolean);
+  const stop = new Set("the a an of to in on for and or is are was were what how why when where who which explain describe write give state list mention eleza taja andika nini je kwa ya wa na katika".split(" "));
+  const asked = words.filter(w => !stop.has(w));
   let best = null, top = 0;
-  data.forEach(item => item.k.forEach(key => {
-    const k = clean(key);
-    if (!text.includes(k)) return;
-    // neno moja hutambuliwa kwenye swali fupi tu
-    if (!item.p && !key.includes(" ") && count > 4) return;
-    const score = k.length + (item.p ? 1000 : 0);
-    if (score > top) { top = score; best = item.a; }
-  }));
+  data.forEach(item => {
+    let itemScore = 0;
+    item.k.forEach(key => {
+      const k = clean(key);
+      const kw = k.trim().split(/\s+/).filter(w => w && !stop.has(w));
+      if (!kw.length) return;
+      if (kw.length === 1 && !item.p && words.length > 4) return;
+      const hit = kw.filter(w => words.includes(w)).length;
+      const ratio = hit / kw.length;
+      let score = 0;
+      if (text.includes(k)) score = 500 + k.length;
+      else if (hit >= 2 && ratio >= 0.5) score = hit * 20 + ratio * 100;
+      else if (kw.length === 1 && hit === 1) score = 30;
+      if (score > itemScore) itemScore = score;
+    });
+    if (!itemScore && item.a) {
+      const aw = new Set(clean(item.a).trim().split(/\s+/).filter(w => w && !stop.has(w)));
+      const hit = asked.filter(w => aw.has(w)).length;
+      if (hit >= 3) itemScore = hit * 5;
+    }
+    if (itemScore && item.p) itemScore += 1000;
+    if (itemScore > top) { top = itemScore; best = item; }
+  });
   if (best) return best;
-  return /\b(what|how|who|why|when|where|is|are|can|do|you)\b/i.test(question)
+  return /\b(what|how|who|why|when|where|is|are)\b/.test(text)
     ? "Sorry, I don't have an answer to that yet."
     : "Samahani, bado sina jibu la swali hilo.";
-}
+    }
 
 /* ===== CHAT ===== */
 function drawChat() {
